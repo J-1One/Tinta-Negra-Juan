@@ -1,7 +1,5 @@
 import React ,{useState} from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert, Dimensions, Modal, Pressable , Image} from 'react-native'; 
-import { signOut } from 'firebase/auth';
-import { auth } from '../src/config/firebaseConfig';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Modal, Pressable , Image} from 'react-native'; 
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { PieChart } from "react-native-chart-kit";
 
@@ -15,7 +13,7 @@ const chartConfig = {
   backgroundGradientTo: "#08130D",
   backgroundGradientToOpacity: 0.5,
   color: (opacity = 1) => `rgba(26, 255, 146, ${opacity})`,
-  strokeWidth: 2, // optional, default 3
+  strokeWidth: 2,
   barPercentage: 0.5,
 };
 const MetaCard = ({ title, img, onPress }) => {
@@ -28,13 +26,8 @@ const MetaCard = ({ title, img, onPress }) => {
 };
 
 export default function Home({ navigation }) {
-      // 1. STATE FOR MODAL
-    const [showAboutModal, setShowAboutModal] = useState(false);
-
     // Function to handle card presses
     const handleCardPress = (screenName) => {
-        // IMPORTANT: Replace 'InsumosScreen', 'ProductosScreen', etc. with the actual names
-        // defined in your App's navigation stack.
         navigation.navigate(screenName);
   }
   const data = [
@@ -77,72 +70,13 @@ export default function Home({ navigation }) {
 
   return (
         <View style={{ flex: 1, backgroundColor: NEU_COLOR }}>
-            {/* --- 1. MODAL COMPONENT --- */}
-            <Modal
-                animationType="slide" // Slide from bottom
-                transparent={true}
-                visible={showAboutModal}
-                onRequestClose={() => setShowAboutModal(false)}
-            >
-                <Pressable 
-                    style={modalStyles.centeredView} 
-                    pointerEvents="box-none" 
-                    //onPress={() => setShowAboutModal(false)} // Closes modal when tapping outside
-                >
-                    <View style={modalStyles.modalView}>
-                        <KeyboardAwareScrollView contentContainerStyle={modalStyles.modalScrollViewContent}>
-                            <Text style={modalStyles.modalTitle}>Sobre Nosotros</Text>
-
-                            {/* --- SECCIÓN MISIÓN --- */}
-                            <Text style={modalStyles.mainSectionTitle}>Nuestra Misión</Text>
-                            <View style={modalStyles.card}>
-                              {/* NOTA: Asegúrate de que la ruta de la imagen sea correcta */}
-                              <Image
-                                source={require('../assets/mision.jpeg')} 
-                                style={modalStyles.cardImage}
-                              />
-                              <Text style={modalStyles.cardText}>
-                                Ofrecer productos personalizados con calidad, rapidez y compromiso, ayudando a nuestros clientes a dar vida a sus ideas.
-                              </Text>
-                            </View>
-        
-                            {/* --- SECCIÓN VISIÓN --- */}
-                            <Text style={modalStyles.mainSectionTitle}>Nuestra Visión</Text>
-                            <View style={modalStyles.card}>
-                              {/* NOTA: Asegúrate de que la ruta de la imagen sea correcta */}
-                              <Image
-                                source={require('../assets/vision.jpeg')} 
-                                style={modalStyles.cardImage}
-                              />
-                              <Text style={modalStyles.cardText}>
-                                Ser una imprenta referente en Salta por la calidad y creatividad, creciendo junto a la confianza de nuestros clientes.
-                              </Text>
-                            </View>
-                            
-                            {/* Espacio para que el contenido no quede pegado al borde */}
-                            <View style={{ height: 30 }} /> 
-
-                        </KeyboardAwareScrollView>
-                        
-                        {/* Botón Cerrar (Sticky al final) */}
-                        <TouchableOpacity
-                            style={[neumorphismStyles.aboutButton, modalStyles.closeButton]}
-                            onPress={() => setShowAboutModal(false)}
-                        >
-                            <Text style={neumorphismStyles.aboutButtonText}>Cerrar</Text>
-                        </TouchableOpacity>
-                    </View>
-                </Pressable>
-            </Modal>
-
-            {/* --- 2. MAIN CONTENT --- */}
             <KeyboardAwareScrollView contentContainerStyle={styles.scrollContainer} style={styles.container}>
                 <View>
                     <Text style={styles.title}>Insumos mas utilizados</Text>
                     <View style={{
                       borderWidth: 2,
                       borderColor: '#333',
-                      borderRadius: 16, // Ajusta según el tamaño del gráfico
+                      borderRadius: 16, 
                       padding: 0,
                       alignSelf: 'center',
                       justifyContent: 'center',
@@ -154,7 +88,7 @@ export default function Home({ navigation }) {
                               marginTop: 10,
                               justifyContent: 'center',
                               alignItems: 'center',
-                              shadowColor: SHADOW_DARK, // Sombra inferior/derecha (oscura)
+                              shadowColor: SHADOW_DARK,
                               shadowOffset: { width: 4, height: 4 },
                               shadowOpacity: 1,
                               shadowRadius: 5,
@@ -333,7 +267,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginBottom: 15,
     marginTop: 0,
     textAlign: 'center',
     color: '#333',
@@ -342,7 +276,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '600',
     marginBottom: 15,
-    marginTop: 20,
+    marginTop: 10,
     textAlign: 'center',
     color: '#6e6e6eff',
   },
@@ -386,7 +320,7 @@ const modalStyles = StyleSheet.create({
     modalTitle: {
         fontSize: 30,
         fontWeight: 'bold',
-        marginBottom: 10,
+        marginBottom: 0,
         color: '#000000ff',
     },
     // --- Nuevos Estilos para Misión/Visión ---
@@ -422,7 +356,7 @@ const modalStyles = StyleSheet.create({
         fontSize: 14,
         color: '#333',
         lineHeight: 22,
-        textAlign: 'justify',
+        textAlign: 'center',
     },
     // --- Estilo del botón de cierre (Fijo en la parte inferior) ---
     closeButton: {
