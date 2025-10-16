@@ -15,7 +15,7 @@ const chartConfig = {
   color: (opacity = 1) => `rgba(26, 255, 146, ${opacity})`,
   strokeWidth: 2,
   barPercentage: 0.5,
-};
+}; 
 const MetaCard = ({ title, img, onPress }) => {
   return (
     <TouchableOpacity style={neumorphismStyles.cardContainer} onPress={onPress}>
@@ -81,7 +81,7 @@ export default function Home({ navigation }) {
                       alignSelf: 'center',
                       justifyContent: 'center',
                               width: screenWidth - 40,
-                              paddingRight:12,
+                              paddingRight:28,
                               height:220,
                               backgroundColor: NEU_COLOR,
                               borderRadius: 15,

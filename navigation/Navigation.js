@@ -8,6 +8,8 @@ import SignUp from '../screens/SignUp';
 import Home from '../screens/Home';
 import AppTabs from './AppTabs';
 import Insumos from '../screens/Insumos';
+import EditarPerfil from '../screens/EditarPerfil';
+import { StackScreen } from 'react-native-screens';
 
 const Stack = createStackNavigator();
 
@@ -40,6 +42,7 @@ function Navigation() {
               elevation: 0},}}/>
         <Stack.Screen name="Home" component={AppTabs} options={{title:'Inicio', headerShown:false}}/>
         <Stack.Screen name="Insumos" component={Insumos} options={{title:'Insumos'}}/>
+        <Stack.Screen name="EditarPerfil" component={EditarPerfil} options={{title:'Editar Perfil'}}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
