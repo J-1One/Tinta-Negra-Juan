@@ -2,7 +2,7 @@ import React ,{useState} from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Modal, Pressable , Image} from 'react-native'; 
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { PieChart } from "react-native-chart-kit";
-
+import Fondo from './Fondo'
 // Get screen width for chart responsiveness
 const screenWidth = Dimensions.get("window").width;
 
@@ -69,7 +69,8 @@ export default function Home({ navigation }) {
   ];
 
   return (
-        <View style={{ flex: 1, backgroundColor: NEU_COLOR }}>
+      <Fondo>
+        <View style={{ flex: 1 }}>
             <KeyboardAwareScrollView contentContainerStyle={styles.scrollContainer} style={styles.container}>
                 <View>
                     <Text style={styles.title}>Insumos mas utilizados</Text>
@@ -167,6 +168,7 @@ export default function Home({ navigation }) {
 
             </KeyboardAwareScrollView>
         </View>
+      </Fondo>
     );
 }
 
@@ -256,7 +258,6 @@ const styles = StyleSheet.create({
   // ... (container, scrollContainer, logo, title, button, buttonText se mantienen iguales)
   container: {
     flex: 1,
-    backgroundColor: NEU_COLOR, // Asegúrate de que el fondo del contenedor principal coincida con NEU_COLOR
     padding: 0,
   },
   scrollContainer: { 

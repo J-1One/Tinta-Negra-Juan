@@ -128,15 +128,6 @@ return (
                 />
             </View>
             <View style={styles.inputContainer}>
-                <Text style={styles.label}>Mail</Text>
-                <TextInput
-                    style={styles.input}
-                    placeholder="Escribe tu mail"
-                    value={userData.mail}
-                    onChangeText={(text) => setUserData({ ...userData, mail: text })}
-                />
-            </View>
-            <View style={styles.inputContainer}>
                 <Text style={styles.label}>Ciudad</Text>
                 <TextInput
                     style={styles.input}

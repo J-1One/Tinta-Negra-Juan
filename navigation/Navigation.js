@@ -5,11 +5,12 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/config/firebaseConfig';  
 import Login from '../screens/Login';
 import SignUp from '../screens/SignUp';
-import Home from '../screens/Home';
 import AppTabs from './AppTabs';
 import Insumos from '../screens/Insumos';
 import EditarPerfil from '../screens/EditarPerfil';
+import AppDrawer from './AppDrawer';
 import { StackScreen } from 'react-native-screens';
+
 
 const Stack = createStackNavigator();
 
@@ -41,7 +42,7 @@ function Navigation() {
               backgroundColor: 'white', 
               elevation: 0},}}/>
         <Stack.Screen name="Home" component={AppTabs} options={{title:'Inicio', headerShown:false}}/>
-        <Stack.Screen name="Insumos" component={Insumos} options={{title:'Insumos'}}/>
+        <Stack.Screen name="Insumos" component={AppDrawer} options={{ headerShown: false }}/>
         <Stack.Screen name="EditarPerfil" component={EditarPerfil} options={{title:'Editar Perfil'}}/>
       </Stack.Navigator>
     </NavigationContainer>

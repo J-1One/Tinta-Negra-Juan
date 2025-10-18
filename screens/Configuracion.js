@@ -4,6 +4,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { db, auth } from "../src/config/firebaseConfig";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback } from "react";
+import { subtitles } from "@cloudinary/url-gen/qualifiers/source";
 
 export default function Configuracion({ navigation }) {
     const [userData, setUserData] = useState(null);
@@ -66,6 +67,7 @@ return (
                 <Text style={styles.nombreUsuario}>
                     {userData.firstname} {userData.lastname}
                 </Text>
+                <Text style={styles.subtitulo}>{userData.mail}</Text>
             </View>
 
             <View style={styles.inputContainer}>
@@ -76,10 +78,7 @@ return (
                 <Text style={styles.label}>Apellido</Text>
                 <Text style={styles.input}>{userData.lastname || "No especificado"}</Text>
             </View>
-            <View style={styles.inputContainer}>
-                <Text style={styles.label}>Mail</Text>
-                <Text style={styles.input}>{userData.mail || "No especificado"}</Text>
-            </View>
+
             <View style={styles.inputContainer}>
                 <Text style={styles.label}>Teléfono</Text>
                 <Text style={styles.input}>{userData.telefono || "No especificado"}</Text>
