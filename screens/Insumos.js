@@ -8,7 +8,24 @@ import {
     actualizarInsumo,
     } from '../src/servicios/InsumosService'
     import InsumoFormModal from '../componentes/InsumoFormModal'; // <-- Crearemos este componente a continuación
+    import DetalleInsumoModal from '../componentes/DetalleInsumoModal';
 
+    // Función de validación regex
+const validateInsumo = (insumo) => {
+    const nombreRegex = /^[A-Za-z0-9\s]{3,50}$/; // Letras, números y espacios, 3-50 chars
+    const stockRegex = /^\d{1,5}$/; // Solo números enteros hasta 5 dígitos
+
+    if (!nombreRegex.test(insumo.nombre)) {
+        Alert.alert('Error', 'Nombre inválido. Solo letras, números y espacios, 3-50 caracteres.');
+        return false;
+    }
+    if (!stockRegex.test(insumo.stock)) {
+        Alert.alert('Error', 'Stock inválido. Debe ser un número entero hasta 5 dígitos.');
+        return false;
+    }
+    return true;
+};
+    
     export default function Insumos() {
     const [insumos, setInsumos] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
@@ -62,55 +79,87 @@ import {
 
     // 4. Manejador para GUARDAR (Crea o Actualiza)
     const handleSave = async (insumoData) => {
-        try {
-        if (selectedInsumo) {
-            // Si hay un insumo seleccionado, estamos actualizando
-            await actualizarInsumo(selectedInsumo.id, insumoData);
-        } else {
-            // Si no, estamos creando uno nuevo
-            await crearInsumo(insumoData);
-        }
-        await fetchInsumos(); // Refresca la lista
-        setModalVisible(false); // Cierra el modal
-        } catch (error) {
-        console.error('Error al guardar:', error);
-        Alert.alert('Error', 'No se pudo guardar el insumo.');
-        }
-    };
+    // Validación antes de guardar
+    if (!validateInsumo(insumoData)) return;
+
+    // Confirmación antes de guardar
+    Alert.alert(
+        'Confirmar Guardado',
+        selectedInsumo
+            ? '¿Deseas guardar los cambios en este insumo?'
+            : '¿Deseas crear este nuevo insumo?',
+        [
+            { text: 'Cancelar', style: 'cancel' },
+            {
+                text: 'Confirmar',
+                onPress: async () => {
+                    try {
+                        if (selectedInsumo) {
+                            await actualizarInsumo(selectedInsumo.id, insumoData);
+                        } else {
+                            await crearInsumo(insumoData);
+                        }
+                        await fetchInsumos(); // Refresca la lista
+                        setModalVisible(false); // Cierra el modal
+                    } catch (error) {
+                        console.error('Error al guardar:', error);
+                        Alert.alert('Error', 'No se pudo guardar el insumo.');
+                    }
+                },
+            },
+        ]
+    );
+};
+
+    // 5. Estado para manejar el modal de detalle
+    const [detalleModalVisible, setDetalleModalVisible] = useState(false);
+    const [insumoDetalle, setInsumoDetalle] = useState(null);
+
 
     // --- RENDERIZADO ---
 
     const renderInsumo = ({ item }) => (
-        <View style={styles.itemContainer}>
-        <View style={styles.itemInfo}>
-            <Text style={styles.itemTitle}>{item.nombre}</Text>
-            <Text style={styles.itemSubtitle}>Cantidad: {item.stock}</Text>
-        </View>
-        <View style={styles.itemActions}>
-            <Button title="Editar" onPress={() => handleEdit(item)} color="#000000ff" />
-            <Button title="Borrar" onPress={() => handleDelete(item.id)} color="#000000ff" />
-        </View>
-        </View>
+        <TouchableOpacity
+            style={styles.itemContainer}
+            onPress={() => {
+                setInsumoDetalle(item);
+            setDetalleModalVisible(true);
+            }}
+        >
+            <View style={styles.itemInfo}>
+                <Text style={styles.itemTitle}>{item.nombre}</Text>
+                <Text style={styles.itemSubtitle}>Cantidad: {item.stock}</Text>
+            </View>
+            <View style={styles.itemActions}>
+                <Button title="Editar" onPress={() => handleEdit(item)} color="#000000ff" />
+                <Button title="Borrar" onPress={() => handleDelete(item.id)} color="#000000ff" />
+            </View>
+        </TouchableOpacity>
     );
 
     return (
         <View style={styles.container}>
-        <Button title="Agregar Nuevo Insumo" onPress={handleCreate} color="#000000ff" />
-        <FlatList
-            data={insumos}
-            renderItem={renderInsumo}
-            keyExtractor={(item) => item.id}
-            style={styles.list}
-        />
-        <InsumoFormModal
-            visible={modalVisible}
-            onClose={() => setModalVisible(false)}
-            onSave={handleSave}
-            insumoActual={selectedInsumo} // Pasa el insumo a editar (o null si es nuevo)
-        />
+            <Button title="Agregar Nuevo Insumo" onPress={handleCreate} color="#000000ff" />
+            <FlatList
+                data={insumos}
+                renderItem={renderInsumo}
+                keyExtractor={(item) => item.id}
+                style={styles.list}
+            />
+            <InsumoFormModal
+                visible={modalVisible}
+                onClose={() => setModalVisible(false)}
+                onSave={handleSave}
+                insumoActual={selectedInsumo}
+            />
+            <DetalleInsumoModal
+                visible={detalleModalVisible}
+                onClose={() => setDetalleModalVisible(false)}
+                insumo={insumoDetalle}
+/>
         </View>
     );
-    }
+}
 
     // --- ESTILOS ---
     const styles = StyleSheet.create({
