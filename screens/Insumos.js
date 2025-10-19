@@ -84,18 +84,18 @@ import {
         <View style={styles.itemContainer}>
         <View style={styles.itemInfo}>
             <Text style={styles.itemTitle}>{item.nombre}</Text>
-            <Text style={styles.itemSubtitle}>Cantidad: {item.cantidad}</Text>
+            <Text style={styles.itemSubtitle}>Cantidad: {item.stock}</Text>
         </View>
         <View style={styles.itemActions}>
-            <Button title="Editar" onPress={() => handleEdit(item)} color="#ffc107" />
-            <Button title="Borrar" onPress={() => handleDelete(item.id)} color="#dc3545" />
+            <Button title="Editar" onPress={() => handleEdit(item)} color="#000000ff" />
+            <Button title="Borrar" onPress={() => handleDelete(item.id)} color="#000000ff" />
         </View>
         </View>
     );
 
     return (
         <View style={styles.container}>
-        <Button title="Agregar Nuevo Insumo" onPress={handleCreate} />
+        <Button title="Agregar Nuevo Insumo" onPress={handleCreate} color="#000000ff" />
         <FlatList
             data={insumos}
             renderItem={renderInsumo}
@@ -117,7 +117,8 @@ import {
     container: {
         flex: 1,
         padding: 10,
-        backgroundColor: '#f5f5f5',
+        backgroundColor: '#ffffffff',
+
     },
     list: {
         marginTop: 10,

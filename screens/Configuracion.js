@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
         paddingVertical: 15,
         alignItems: 'center',
         marginTop: 25,
-        width: '100%', // Usamos 100%
+        width: '100%',
     },
     editButtonText: {
         color: '#fff',

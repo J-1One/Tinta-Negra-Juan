@@ -13,7 +13,7 @@ import {
     // --- Lógica de Firebase Auth ---
     import { auth } from '../src/config/firebaseConfig'; 
     import { signOut } from 'firebase/auth';
-
+    import  { useToast } from '../componentes/Alert'; 
     // --- (Opcional) Icono para el botón ---
     import Ionicons from 'react-native-vector-icons/Ionicons';
 
@@ -23,13 +23,12 @@ import {
     // 1. CREA EL COMPONENTE DE CONTENIDO DEL MENÚ PERSONALIZADO
     // -----------------------------------------------------------------
     function CustomDrawerContent(props) {
-    
+            const { show: showToast } = useToast();
             const handleLogOut = async () => {
                 try {
-                    await signOut(auth);  
-                    showToast({ type: "success", text: "Se cerro sesión correctamente" });
-                    // Navega a la pantalla de Login
-                    navigation.replace('Login');  
+                    await signOut(auth);
+                    showToast({ type: "success", text: "Se cerro sesión correctamente" }); 
+                    props.navigation.replace('Login');
                 } catch (error) {
                     showToast({ type: "error", text: "No se pudo cerrar sesión" });
                 }
@@ -45,7 +44,7 @@ import {
         {/* Parte 2: Tu botón de "Cerrar Sesión" personalizado */}
         <View style={styles.logoutSection}>
             <TouchableOpacity onPress={handleLogOut} style={styles.logoutButton}>
-            <Ionicons name="log-out-outline" size={22} color="#dc3545" />
+            <Ionicons name="log-out-outline" size={22} color="#000000ff" />
             <Text style={styles.logoutText}>Cerrar Sesión</Text>
             </TouchableOpacity>
         </View>
@@ -60,21 +59,48 @@ import {
         screenOptions={{
             headerShown: true,
             headerTitleAlign: 'center',
+            drawerStyle: {
+            backgroundColor: '#ffffffff', 
+            width: 300, 
+            },
+            drawerActiveTintColor: '#ffffff',
+            drawerInactiveTintColor: '#000000ff', 
+            drawerActiveBackgroundColor: '#000000de',
+            drawerLabelStyle: {
+            fontSize: 16, 
+            },
         }}
-        // 👇 ¡AQUÍ ESTÁ LA MAGIA! 👇
-        // Le decimos al navegador que use nuestro componente
-        // personalizado para renderizar su contenido.
+
         drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
         {/* Estas pantallas se renderizarán automáticamente por 'DrawerItemList' */}
-        <Drawer.Screen name="Insumos" component={Insumos} />
-        <Drawer.Screen name="Productos" component={'productos'} /> 
-        <Drawer.Screen name="Proveedores" component={'proveedores'} />
-        <Drawer.Screen name="Pedidos" component={'pedidos'} />
+        <Drawer.Screen name="Insumos" component={Insumos} options={{
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="brush-outline" size={size} color={color} />
+                    )
+                }} />
+        <Drawer.Screen name="Productos" component={'productos'} options={{
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="cube-outline" size={size} color={color} />
+                    )
+                }} /> 
+        <Drawer.Screen name="Proveedores" component={'proveedores'} options={{
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="people-outline" size={size} color={color} />
+                    )
+                }} />
+        <Drawer.Screen name="Pedidos" component={'pedidos'} options={{
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="receipt-outline" size={size} color={color} />
+                    )
+                }} />
         <Drawer.Screen 
             name="Inicio" 
             component={AppTabs} 
-            options={{ headerShown: false }} 
+            options={{ headerShown: false,
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="home-outline" size={size} color={color} />
+                    ) }} 
         />
         </Drawer.Navigator>
     );
@@ -84,8 +110,9 @@ import {
     const styles = StyleSheet.create({
     logoutSection: {
         padding: 20,
-        borderTopWidth: 1,
-        borderTopColor: '#e0e0e0'
+        borderTopWidth: 1.5,
+        borderTopColor: '#e0e0e0',
+        marginBottom:26,
     },
     logoutButton: {
         flexDirection: 'row',
@@ -96,6 +123,6 @@ import {
         marginLeft: 15,
         fontSize: 16,
         fontWeight: '600',
-        color: '#dc3545',
+        color: '#000000ff',
     }
 });

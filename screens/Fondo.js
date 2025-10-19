@@ -6,7 +6,7 @@ import { ImageBackground } from 'react-native';
 export default function Fondo({ children }) {
     return (
         <LinearGradient
-        colors={['#ffffffff', '#e6e6eb']}
+        colors={['#ffffffff', '#868484a4']}
         style={styles.gradient}
         >
         <ImageBackground
